@@ -222,7 +222,7 @@ if (topBtn) {
 const roles = [
      "Java Developer",
     "Software Engineer",
-    "Backend Devoloper",
+    "Web Devoloper",
     "Problem Solver"
 ];
 
