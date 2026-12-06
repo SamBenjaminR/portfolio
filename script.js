@@ -364,3 +364,71 @@ window.addEventListener("pointermove", (event) => {
     });
 
 }, { passive: true });
+
+
+/* =====================================
+   EMAILJS CONTACT FORM
+===================================== */
+
+(function () {
+
+    const contactForm = document.getElementById("contactForm");
+
+    if (!contactForm) return;
+
+    const statusMessage = document.getElementById("contactStatus");
+    const submitButton = contactForm.querySelector(".contact-submit");
+
+    // Initialize EmailJS
+    emailjs.init({
+        publicKey: "p5S7i5Rm_hUCFoSl_"
+    });
+
+    contactForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!contactForm.checkValidity()) {
+            contactForm.reportValidity();
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+        statusMessage.textContent = "Sending your message...";
+        statusMessage.style.color = "#CBD5E1";
+
+        try {
+
+            await emailjs.sendForm(
+                "service_i7fvifn",
+                "template_vw3timd",
+                contactForm
+            );
+
+            statusMessage.textContent =
+                "Message sent successfully! I'll get back to you soon.";
+
+            statusMessage.style.color = "#F05A28";
+
+            contactForm.reset();
+
+        } catch (error) {
+
+            console.error("EmailJS Error:", error.status, error.text);
+
+            statusMessage.textContent =
+                "Unable to send your message. Please try again or email me directly.";
+
+            statusMessage.style.color = "#F05A28";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Send Message";
+
+        }
+
+    });
+
+})();
