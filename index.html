@@ -15,8 +15,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div id="progress-bar"></div>
 
+    <!-- LIQUID GLASS BACKGROUND -->
+    <div id="glass-background" aria-hidden="true">
+        <span class="glass-bubble bubble-1"></span>
+        <span class="glass-bubble bubble-2"></span>
+        <span class="glass-bubble bubble-3"></span>
+        <span class="glass-bubble bubble-4"></span>
+        <span class="glass-bubble bubble-5"></span>
+        <span class="glass-bubble bubble-6"></span>
+    </div>
+
+    <div id="progress-bar"></div>
    <div id="loader">
     <div class="loader-content">
         <h1>Sam Benjamin R</h1>
@@ -40,8 +50,6 @@
     <a href="#contact" class="btn hire-btn">
     Contact Me
     </a>
-
-    <button id="theme-toggle">🌙</button>
 </nav>
 
 <section class="hero">
@@ -58,7 +66,7 @@
   <div class="stats">
 
     <div class="stat-card">
-        <h3>2+</h3>
+        <h3>4+</h3>
         <p>Projects</p>
     </div>
 
@@ -230,14 +238,84 @@ and modern development practices while seeking opportunities to contribute, lear
 
 <section id="projects">
 
+    <!-- NESTVANTAGE PROJECT -->
+
     <h2>Featured Projects</h2>
+
+<div class="project featured-project">
+
+    <div class="project-top">
+    <div>
+        <h2>NestVantage – AI-Powered Real Estate Intelligence Platform</h2>
+        <p class="project-date">November 2026</p>
+    </div>
+
+    <span class="featured-tag">⭐ Featured Project</span>
+</div>
+
+    <div class="tech-stack">
+        <span>Java 21</span>
+        <span>Spring Boot</span>
+        <span>React 19</span>
+        <span>PostgreSQL</span>
+        <span>Gemini AI</span>
+        <span>JWT</span>
+        <span>WebSockets</span>
+        <span>Tailwind CSS</span>
+    </div>
+
+    <p class="project-description">
+        Developed a full-stack real estate intelligence platform
+        designed to streamline property lead management, automate
+        buyer interactions, and improve sales team efficiency.
+        Built using Java 21, Spring Boot, React, and PostgreSQL,
+        the platform integrates Google Gemini AI to provide
+        intelligent property assistance through multilingual
+        conversations in English, Hindi, and Gujarati.
+
+        Implemented secure JWT-based authentication, role-based
+        access control, REST APIs, real-time notifications using
+        WebSockets, property fact sheet management, lead tracking,
+        site visit scheduling, and marketing analytics.
+        Deployed the frontend on Vercel and backend on Render.
+    </p>
+
+    <div class="project-highlights">
+        <div>AI-Powered Buyer Assistant</div>
+        <div>Lead Management</div>
+        <div>Site Visit Booking</div>
+        <div>Real-Time Notifications</div>
+    </div>
+
+    <div class="project-buttons">
+
+        <a href="https://github.com/SamBenjaminR/NestVantage"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn project-github-btn">
+            <i class="fa-brands fa-github"></i>
+            GitHub
+        </a>
+
+        <a href="https://nest-vantage.vercel.app"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn secondary">
+            <i class="fa-solid fa-globe"></i>
+            Live Demo
+        </a>
+
+    </div>
+
+</div>
+
 
 <!-- // =========================
 //  LiDAR PROJECT
 // ========================= -->
 
 
-    <div class="project featured-project">
+   <div class="project">
 
     <div class="project-top">
 
@@ -247,7 +325,6 @@ and modern development practices while seeking opportunities to contribute, lear
         </div>
 
         <div>
-            <span class="featured-tag">⭐ Featured Project</span>
             <span class="project-status">Academic Project</span>
         </div>
 
@@ -295,30 +372,25 @@ real-time decision making, and predictive safety automation.
 
     </div>
 
-    <a href="https://drive.google.com/file/d/1euyeP7oqyySw20r7iMEsbKwH6pV7geNw/view"
-   target="_blank"
-   rel="noopener noreferrer"
-   class="btn secondary">
-   <i class="fa-solid fa-play"></i>
-   Demo Video
-</a>
+   <div class="project-buttons">
 
-    <div class="project-buttons">
-       <a href="https://github.com/SamBenjaminR/lidar-predictive-road-anomaly-detection.git"
-   target="_blank"
-   rel="noopener noreferrer"
-     class="btn project-github-btn">
-      <i class="fa-brands fa-github"></i>
-   GitHub
+    <a href="https://drive.google.com/file/d/1euyeP7oqyySw20r7iMEsbKwH6pV7geNw/view"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn secondary">
+        <i class="fa-solid fa-play"></i>
+        Demo Video
     </a>
-        <a href="assets/image/lidar-project.png"
-   target="_blank"
-   rel="noopener noreferrer"
-   class="btn secondary">
-    <i class="fa-solid fa-file-lines"></i>
-   Documentation
-   </a>
-    </div>
+
+    <a href="https://github.com/SamBenjaminR/lidar-predictive-road-anomaly-detection.git"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn project-github-btn">
+        <i class="fa-brands fa-github"></i>
+        GitHub
+    </a>
+
+</div>
 
 </div>
 

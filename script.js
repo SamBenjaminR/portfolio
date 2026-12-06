@@ -1,31 +1,10 @@
-    // =========================
-// DARK MODE + PERSISTENCE
+ // =========================
+// PERMANENT DARK THEME
 // =========================
 
-const toggle = document.getElementById("theme-toggle");
-
-if (toggle) {
-
-    if (localStorage.getItem("theme") === "dark") {
-        document.body.classList.add("dark");
-        toggle.textContent = "☀️";
-    }
-
-    toggle.addEventListener("click", () => {
-
-        document.body.classList.toggle("dark");
-
-        if (document.body.classList.contains("dark")) {
-            localStorage.setItem("theme", "dark");
-            toggle.textContent = "☀️";
-        } else {
-            localStorage.setItem("theme", "light");
-            toggle.textContent = "🌙";
-        }
-
-    });
-
-}
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.classList.add("dark");
+});
 
 
 // =========================
@@ -107,30 +86,30 @@ window.addEventListener("scroll", () => {
 // SECTION REVEAL ANIMATION
 // =========================
 
-// const sections =
-// document.querySelectorAll("section");
+const sections =
+document.querySelectorAll("section");
 
-// const observer =
-// new IntersectionObserver((entries) => {
+const observer =
+new IntersectionObserver((entries) => {
 
-//     entries.forEach((entry) => {
+    entries.forEach((entry) => {
 
-//         if (entry.isIntersecting) {
-//             entry.target.classList.add("show");
-//         }
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
 
-//     });
+    });
 
-// }, {
-//     threshold: 0.15
-// });
+}, {
+    threshold: 0.15
+});
 
-// sections.forEach((section) => {
+sections.forEach((section) => {
 
-//     section.classList.add("hidden");
-//     observer.observe(section);
+    section.classList.add("hidden");
+    observer.observe(section);
 
-// });
+});
 
 
 // =========================
@@ -222,7 +201,7 @@ if (topBtn) {
 const roles = [
      "Java Developer",
     "Software Engineer",
-    "Web Devoloper",
+    "Backend Devoloper",
     "Problem Solver"
 ];
 
@@ -351,3 +330,37 @@ window.addEventListener("load", () => {
 
 });
 
+/* ================================
+   LIQUID GLASS MOUSE INTERACTION
+================================ */
+
+const glassBubbles = document.querySelectorAll(".glass-bubble");
+
+window.addEventListener("pointermove", (event) => {
+
+    const mouseX = event.clientX;
+    const mouseY = event.clientY;
+
+    glassBubbles.forEach((bubble) => {
+
+        const rect = bubble.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const dx = mouseX - centerX;
+        const dy = mouseY - centerY;
+
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        const influence = Math.max(0, 1 - distance / 600);
+
+        const moveX = -dx * influence * 0.15;
+        const moveY = -dy * influence * 0.15;
+
+        bubble.style.setProperty("--mouse-x", `${moveX}px`);
+        bubble.style.setProperty("--mouse-y", `${moveY}px`);
+
+    });
+
+}, { passive: true });
